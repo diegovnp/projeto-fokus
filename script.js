@@ -19,7 +19,7 @@ musicaPause = new Audio('/sons/pause.mp3')
 musicaFim = new Audio('/sons/beep.mp3')
 musicaPlay = new Audio('/sons/play.wav')
 let intervaloId = null
-let tempoDecorridoEmSegundos = 1500
+let tempoDecorridoEmSegundos = 5
 
 
 altMusica.addEventListener('change', () => {
@@ -82,9 +82,14 @@ function alterarContexto(contexto) {
 
 const contagemRegressiva = () => {
     if(tempoDecorridoEmSegundos <= 0){
-        musicaFim.play()
-        alert('tempo finalizado!')
         zerar()
+        alert('tempo finalizado!')
+        musicaFim.play()
+        const focoAtivo = html.getAttribute('data-contexto') == 'foco'
+        if (focoAtivo) {
+            const evento = new CustomEvent('FocoFinalizado')
+            document.dispatchEvent(evento)
+        }
         return
     }
     tempoDecorridoEmSegundos -= 1
